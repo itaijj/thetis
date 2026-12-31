@@ -12,14 +12,24 @@ def main():
     packages = {
         "jupyter": "jupyter_core",
         "ipykernel": "ipykernel",
+        "ipython": "IPython",
+        "nbformat": "nbformat",
+        "nbclient": "nbclient",
+        "nbconvert": "nbconvert",
         "scikit-learn": "sklearn",
         "numpy": "numpy",
         "pandas": "pandas",
+        "scipy": "scipy",
+        "joblib": "joblib",
+        "threadpoolctl": "threadpoolctl",
+        "matplotlib": "matplotlib",
         "MAPIE": "mapie",
         "scikit-fallback": "skfb",
         "puncc": "deel.puncc",
         "cleanlab": "cleanlab",
-        "reject": "reject",
+        # The package root is empty; exercise the real API and its dependencies.
+        "reject": "reject.reject",
+        "tabulate": "tabulate",
     }
     print(f"Python {sys.version.split()[0]}")
     for distribution, module in packages.items():

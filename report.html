@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc243944">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=102450c3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7811,12 +7811,61 @@ model recommendations, so the overall project was not test-covariate-blind.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92aa4df9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d7d1451">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Agenda">Agenda<a class="anchor-link" href="#Agenda">¶</a></h2><p>Click a section title to jump to it.</p>
+<ul>
+<li><a href="#report-summary-evaluation-first-anomaly-handling-gap-explicit">Summary: evaluation first, anomaly-handling gap explicit</a></li>
+<li><a href="#report-1-data-and-split-discipline">1. Data and split discipline</a><ul>
+<li><a href="#report-how-test-differs-from-training">How test differs from training</a></li>
+</ul>
+</li>
+<li><a href="#report-2-regression-performance">2. Regression performance</a></li>
+<li><a href="#report-3-detector-construction-and-held-out-evaluation">3. Detector construction and held-out evaluation</a><ul>
+<li><a href="#report-why-this-naive-detector-and-how-was-it-selected">Why this naive detector, and how was it selected?</a></li>
+<li><a href="#report-flagged-examples-and-diagnostic-reasons">Flagged examples and diagnostic reasons</a></li>
+</ul>
+</li>
+<li><a href="#report-4-unlabeled-test-scoring-and-deliverable-checks">4. Unlabeled test scoring and deliverable checks</a><ul>
+<li><a href="#report-4-1-what-the-inaccuracy-task-requires-and-what-tail-probes-establish">4.1 What the inaccuracy task requires—and what tail probes establish</a></li>
+<li><a href="#report-4-2-installed-library-alternatives-recommendations-not-measured-improvements">4.2 Installed-library alternatives: recommendations, not measured improvements</a></li>
+<li><a href="#report-4-3-executed-comparison-of-model-based-uncertainty-combinations">4.3 Executed comparison of model-based uncertainty combinations</a></li>
+</ul>
+</li>
+<li><a href="#report-5-anomaly-handling-status-and-prioritized-next-steps">5. Anomaly-handling status and prioritized next steps</a><ul>
+<li><a href="#report-what-we-found-and-what-remains-unresolved">What we found—and what remains unresolved</a></li>
+<li><a href="#report-what-i-would-try-next-in-order-not-implemented-in-this-handoff">What I would try next, in order—not implemented in this handoff</a></li>
+</ul>
+</li>
+<li><a href="#report-6-evaluation-caveats-and-reproduction">6. Evaluation caveats and reproduction</a><ul>
+<li><a href="#report-reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li><a href="#report-appendix-a-optional-theory-primer-prediction-suspicion-rejection-and-retained-risk">Appendix A. Optional theory primer: prediction, suspicion, rejection, and retained risk</a><ul>
+<li><a href="#report-reading-basis-and-limits-of-the-analogy">Reading basis and limits of the analogy</a></li>
+<li><a href="#report-a-1-what-outcome-are-we-trying-to-detect">A.1 What outcome are we trying to detect?</a></li>
+<li><a href="#report-a-2-what-does-inaccuracy-score-mean-mathematically">A.2 What does <code>inaccuracy_score</code> mean mathematically?</a></li>
+<li><a href="#report-a-3-what-does-is-unreliable-mean">A.3 What does <code>is_unreliable</code> mean?</a></li>
+<li><a href="#report-a-4-what-is-a-risk-coverage-curve">A.4 What is a risk–coverage curve?</a></li>
+<li><a href="#report-a-5-why-include-a-naive-detector">A.5 Why include a naive detector?</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=374916c1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-summary-evaluation-first-anomaly-handling-gap-explicit"></a></p>
 <h2 id="Summary:-evaluation-first,-anomaly-handling-gap-explicit">Summary: evaluation first, anomaly-handling gap explicit<a class="anchor-link" href="#Summary:-evaluation-first,-anomaly-handling-gap-explicit">¶</a></h2><p>The task requires both finding anomalies and making sure the detector handles them.
 <strong>Current status: partially addressed, not demonstrated robust to the extreme tails.</strong></p>
 <ul>
@@ -7838,12 +7887,13 @@ patterns may not transfer; the tail probes reveal where that intention falls sho
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7db6d094">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26949b5e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-1-data-and-split-discipline"></a></p>
 <h2 id="1.-Data-and-split-discipline">1. Data and split discipline<a class="anchor-link" href="#1.-Data-and-split-discipline">¶</a></h2><p>Training rows fit the models. Training-only CV tunes hyperparameters; validation chooses
 the model family. For the detector, a fixed random split divides validation into 1,000
 calibration rows and 1,000 evaluation rows. Test has no <code>y</code> and its rows are never used
@@ -7852,7 +7902,7 @@ in Gemini informed exploratory planning, as disclosed below. <code>id</code> is 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a40b5b3e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75c4088d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8171,7 +8221,7 @@ in Gemini informed exploratory planning, as disclosed below. <code>id</code> is 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f56a4e6f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e9c6bf11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8181,11 +8231,12 @@ in Gemini informed exploratory planning, as disclosed below. <code>id</code> is 
 Numeric missing values use training medians; categorical missing values use training modes.
 Categoricals are one-hot encoded with unseen categories ignored; ElasticNet also standardizes
 numeric features. Every CV fit includes its own preprocessing.</p>
+<p><a id="report-how-test-differs-from-training"></a></p>
 <h3 id="How-test-differs-from-training">How test differs from training<a class="anchor-link" href="#How-test-differs-from-training">¶</a></h3><p>The next analysis is descriptive only: no refitting follows it.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=60a8dfc7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=02fe0ba8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8411,12 +8462,13 @@ numeric features. Every CV fit includes its own preprocessing.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06957219">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a36e7fc7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-2-regression-performance"></a></p>
 <h2 id="2.-Regression-performance">2. Regression performance<a class="anchor-link" href="#2.-Regression-performance">¶</a></h2><p>We compared histogram Gradient Boosted Decision Trees, Random Forest, and ElasticNet.
 Each had two random hyperparameter candidates and three identical shuffled training-only
 folds (seed 42). Each winning configuration was refitted on all 8,000 training rows;
@@ -8426,7 +8478,7 @@ The simple regression baseline predicts the training mean for every row.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4786dd0b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=43444aca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8562,12 +8614,13 @@ The simple regression baseline predicts the training mean for every row.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e261736d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fcdbfdc9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-3-detector-construction-and-held-out-evaluation"></a></p>
 <h2 id="3.-Detector-construction-and-held-out-evaluation">3. Detector construction and held-out evaluation<a class="anchor-link" href="#3.-Detector-construction-and-held-out-evaluation">¶</a></h2><ol>
 <li>Clone the selected regression pipeline across <strong>five training folds</strong> to obtain out-of-fold
 absolute errors. These residual predictions never use their own row in the fold fit. The model
@@ -8599,6 +8652,7 @@ flag rate, so the fixed flag need not coincide with the exactly 10%-discard curv
 threshold. The error quantile defines labels, MAPIE confidence specifies a nominal coverage
 target, and the rejection rate specifies a review budget; these are independent controls,
 not interchangeable probabilities.</p>
+<p><a id="report-why-this-naive-detector-and-how-was-it-selected"></a></p>
 <h3 id="Why-this-naive-detector,-and-how-was-it-selected?">Why this naive detector, and how was it selected?<a class="anchor-link" href="#Why-this-naive-detector,-and-how-was-it-selected?">¶</a></h3><p>The naive detector is <strong>RMS distance from the training center</strong>, chosen as a deliberately
 simple, target-free benchmark of the heuristic “unusual inputs imply unreliable
 predictions.” It was a single design choice, <strong>not the winner of a validation/test search
@@ -8619,7 +8673,7 @@ optimized novelty baseline or a claim that all unusual rows are inaccurate.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d7fef25d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c93f85cc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8866,19 +8920,20 @@ Empirical coverage of nominal 90% intervals on evaluation: 0.887
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ca03b81">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1d0c8b0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-flagged-examples-and-diagnostic-reasons"></a></p>
 <h3 id="Flagged-examples-and-diagnostic-reasons">Flagged examples and diagnostic reasons<a class="anchor-link" href="#Flagged-examples-and-diagnostic-reasons">¶</a></h3><p>The following examples are chosen by highest score among <strong>evaluation</strong> flags, not by largest
 observed error. Percentiles explain the two signals driving the flag; they are associations,
 not causal explanations. <code>is_inaccurate=0</code> identifies false alarms.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3b9fb5be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=635b837b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9006,19 +9061,20 @@ not causal explanations. <code>is_inaccurate=0</code> identifies false alarms.</
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9332daea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7bed9ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-4-unlabeled-test-scoring-and-deliverable-checks"></a></p>
 <h2 id="4.-Unlabeled-test-scoring-and-deliverable-checks">4. Unlabeled test scoring and deliverable checks<a class="anchor-link" href="#4.-Unlabeled-test-scoring-and-deliverable-checks">¶</a></h2><p>The saved bundle is loaded by <code>predict.py</code>. At inference, neither actual targets nor other
 rows in the input batch are needed to score a row. The test distribution may shift, so the
 validation flag rate and performance need not transfer to test.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d0530dca">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3d23018d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9137,12 +9193,13 @@ validation flag rate and performance need not transfer to test.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=50e70632">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f013ad52">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-4-1-what-the-inaccuracy-task-requires-and-what-tail-probes-establish"></a></p>
 <h3 id="4.1-What-the-inaccuracy-task-requires%E2%80%94and-what-tail-probes-establish">4.1 What the inaccuracy task requires—and what tail probes establish<a class="anchor-link" href="#4.1-What-the-inaccuracy-task-requires%E2%80%94and-what-tail-probes-establish">¶</a></h3><p>The requested outcome is <strong>large prediction error</strong>, not input unusualness:
 <code>is_inaccurate = abs(y - y_pred) &gt; full-validation error quantile 0.9</code>.
 The cutoff printed in section 3 defines the outcome we want to detect. At inference,
@@ -9165,7 +9222,7 @@ fitting or recalibrating. See <code>SHIFT_STRESS.md</code> and <code>tests/test_
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a36ab5c6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b6c3030">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9471,7 +9528,7 @@ fitting or recalibrating. See <code>SHIFT_STRESS.md</code> and <code>tests/test_
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ce4d6d1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23c4f512">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9489,6 +9546,7 @@ tail rows are not demonstrated false negatives</strong> without their true outco
 not attach original validation labels to perturbed features to estimate coverage;
 the correct targets may have changed. No shifted coverage or error-detection claim
 follows from safety tests. The current detector is not an out-of-support gate.</p>
+<p><a id="report-4-2-installed-library-alternatives-recommendations-not-measured-improvements"></a></p>
 <h3 id="4.2-Installed-library-alternatives:-recommendations,-not-measured-improvements">4.2 Installed-library alternatives: recommendations, not measured improvements<a class="anchor-link" href="#4.2-Installed-library-alternatives:-recommendations,-not-measured-improvements">¶</a></h3><p>The existing <strong>MAPIE + Isolation Forest detector is retained unchanged</strong>. No alternative
 below was selected for production. The new model-based uncertainty benchmark in section
 4.3 evaluates ensemble spread and MAPIE conformalized quantile regression separately;
@@ -9530,7 +9588,7 @@ k-neighbor and PUNCC challengers remain proposals. Installed APIs were inspected
 <tr>
 <td>reject 0.3.2</td>
 <td><code>ClassificationRejector</code></td>
-<td>Classification-oriented, not a drop-in for this regression task. Its main module also failed to import here because <code>tabulate</code> is absent; no dependencies were changed.</td>
+<td>Classification-oriented, not a drop-in for this regression task. Its main module initially failed because <code>tabulate</code> was missing; the dependency audit now declares/pins <code>tabulate</code> and verifies the API import.</td>
 </tr>
 </tbody>
 </table>
@@ -9558,12 +9616,13 @@ Until such evidence exists, this is a plausible improvement to tail sensitivity,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3a9db1e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f48a38f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-4-3-executed-comparison-of-model-based-uncertainty-combinations"></a></p>
 <h3 id="4.3-Executed-comparison-of-model-based-uncertainty-combinations">4.3 Executed comparison of model-based uncertainty combinations<a class="anchor-link" href="#4.3-Executed-comparison-of-model-based-uncertainty-combinations">¶</a></h3><p><strong>Frozen protocol:</strong> keep the production point predictions, full-validation error cutoff,
 1,000 calibration / 1,000 evaluation rows, and Isolation Forest fixed. Primary metric:
 <strong>evaluation AUPRC</strong>; also inspect AUROC, retained MAE at exactly 90% coverage and
@@ -9597,7 +9656,7 @@ separately from the untouched production bundle and predictions.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd5154b1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e68d7fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10290,7 +10349,7 @@ Validation quantile crossing rate: 0.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19f4f13c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4488c410">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10339,13 +10398,15 @@ unexecuted next experiment.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0361c3bb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5aaff8d2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Anomaly-handling-status-and-prioritized-next-steps">5. Anomaly-handling status and prioritized next steps<a class="anchor-link" href="#5.-Anomaly-handling-status-and-prioritized-next-steps">¶</a></h2><h3 id="What-we-found%E2%80%94and-what-remains-unresolved">What we found—and what remains unresolved<a class="anchor-link" href="#What-we-found%E2%80%94and-what-remains-unresolved">¶</a></h3><p>The task explicitly requires finding anomalies <strong>and making sure the detector handles
+<p><a id="report-5-anomaly-handling-status-and-prioritized-next-steps"></a></p>
+<h2 id="5.-Anomaly-handling-status-and-prioritized-next-steps">5. Anomaly-handling status and prioritized next steps<a class="anchor-link" href="#5.-Anomaly-handling-status-and-prioritized-next-steps">¶</a></h2><p><a id="report-what-we-found-and-what-remains-unresolved"></a></p>
+<h3 id="What-we-found%E2%80%94and-what-remains-unresolved">What we found—and what remains unresolved<a class="anchor-link" href="#What-we-found%E2%80%94and-what-remains-unresolved">¶</a></h3><p>The task explicitly requires finding anomalies <strong>and making sure the detector handles
 them</strong>. Successful CSV generation, imputation and finite scores are necessary, but
 are not sufficient evidence of effective anomaly handling. <strong>This requirement is
 only partially addressed by the current detector.</strong></p>
@@ -10390,6 +10451,7 @@ OOF/conformal uncertainty + quantile width improves exploratory AUPRC to 0.3730,
 but retained MAE is slightly worse at 0.9721 and its AUPRC improvement interval
 includes zero. Ensemble/quantile alternatives also plateau on the x4 probes.
 <strong>There is no demonstrated fix for the tail blind spot, and no alternative is promoted.</strong></p>
+<p><a id="report-what-i-would-try-next-in-order-not-implemented-in-this-handoff"></a></p>
 <h3 id="What-I-would-try-next,-in-order%E2%80%94not-implemented-in-this-handoff">What I would try next, in order—not implemented in this handoff<a class="anchor-link" href="#What-I-would-try-next,-in-order%E2%80%94not-implemented-in-this-handoff">¶</a></h3><ol>
 <li><strong>Add explicit, training-fitted anomaly features before trying another conformal
 wrapper.</strong> Compare per-feature robust tail/support-excess measurements and scaled
@@ -10433,12 +10495,13 @@ mathematical background is optional reading in Appendix A / <code>THEORY.md</cod
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7b17789">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b40d121">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="report-6-evaluation-caveats-and-reproduction"></a></p>
 <h2 id="6.-Evaluation-caveats-and-reproduction">6. Evaluation caveats and reproduction<a class="anchor-link" href="#6.-Evaluation-caveats-and-reproduction">¶</a></h2><ul>
 <li><strong>Evaluation reuse:</strong> the evaluation half was not used to fit/calibrate the detector or set
 the flag threshold, but the full validation split previously selected the regressor. Also,
@@ -10467,6 +10530,7 @@ scale can differ. Calibration partly adjusts interval size, but does not guarant
 <li><strong>Artifacts:</strong> all three fitted regressors and the full detector bundle are persisted locally.
 Only load trusted joblib files, and use the supplied dependency lock for reproducibility.</li>
 </ul>
+<p><a id="report-reproduce"></a></p>
 <h3 id="Reproduce">Reproduce<a class="anchor-link" href="#Reproduce">¶</a></h3><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/compare_regressors.py<span class="w"> </span>--n-iter<span class="w"> </span><span class="m">2</span><span class="w"> </span>--folds<span class="w"> </span><span class="m">3</span>
 python<span class="w"> </span>train_inaccuracy.py
 python<span class="w"> </span>predict.py<span class="w"> </span>--input<span class="w"> </span>test_inputs.csv<span class="w"> </span>--output<span class="w"> </span>predictions.csv
@@ -10480,13 +10544,15 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=913574f4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=880be398">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Appendix-A.-Optional-theory-primer:-prediction,-suspicion,-rejection,-and-retained-risk">Appendix A. Optional theory primer: prediction, suspicion, rejection, and retained risk<a class="anchor-link" href="#Appendix-A.-Optional-theory-primer:-prediction,-suspicion,-rejection,-and-retained-risk">¶</a></h2><h3 id="Reading-basis-and-limits-of-the-analogy">Reading basis and limits of the analogy<a class="anchor-link" href="#Reading-basis-and-limits-of-the-analogy">¶</a></h3><p>The supplied articles motivate a predictor plus a separate selection/rejection rule:</p>
+<p><a id="report-appendix-a-optional-theory-primer-prediction-suspicion-rejection-and-retained-risk"></a></p>
+<h2 id="Appendix-A.-Optional-theory-primer:-prediction,-suspicion,-rejection,-and-retained-risk">Appendix A. Optional theory primer: prediction, suspicion, rejection, and retained risk<a class="anchor-link" href="#Appendix-A.-Optional-theory-primer:-prediction,-suspicion,-rejection,-and-retained-risk">¶</a></h2><p><a id="report-reading-basis-and-limits-of-the-analogy"></a></p>
+<h3 id="Reading-basis-and-limits-of-the-analogy">Reading basis and limits of the analogy<a class="anchor-link" href="#Reading-basis-and-limits-of-the-analogy">¶</a></h3><p>The supplied articles motivate a predictor plus a separate selection/rejection rule:</p>
 <ol>
 <li><strong>C. K. Chow (1970), “On Optimum Recognition Error and Reject Tradeoff,”</strong>
 <em>IEEE Transactions on Information Theory</em> 16(1), 41–46, especially sections II–IV
@@ -10510,6 +10576,7 @@ The definitions below adapt the selection framework to regression losses. The 20
 paper's noise-free/realizable guarantees and bounded-loss assumptions do not transfer
 to our noisy regression problem or its unbounded absolute loss. We do not implement
 Chow's Bayes-optimal rule or the 2021 paper's cost-sensitive training algorithm.</p>
+<p><a id="report-a-1-what-outcome-are-we-trying-to-detect"></a></p>
 <h3 id="A.1-What-outcome-are-we-trying-to-detect?">A.1 What outcome are we trying to detect?<a class="anchor-link" href="#A.1-What-outcome-are-we-trying-to-detect?">¶</a></h3><p>Let the frozen regressor be $f$, with prediction $\hat y=f(x)$. For a labeled row,
 its absolute error is $e(x,y)=|y-f(x)|$. The task fixes the large-error cutoff from
 <strong>all supplied validation rows</strong>:</p>
@@ -10528,6 +10595,7 @@ $p_e(x)=\Pr(|Y-f(x)|&gt;\tau_e\mid X=x)$. This unknown probability is distinct f
 expected absolute error $m(x)=\mathbb{E}[|Y-f(x)|\mid X=x]$: ranking by the chance
 of exceeding one cutoff need not minimize retained MAE. This is one reason AUPRC
 and risk–coverage can favor different detectors.</p>
+<p><a id="report-a-2-what-does-inaccuracy-score-mean-mathematically"></a></p>
 <h3 id="A.2-What-does-inaccuracy_score-mean-mathematically?">A.2 What does <code>inaccuracy_score</code> mean mathematically?<a class="anchor-link" href="#A.2-What-does-inaccuracy_score-mean-mathematically?">¶</a></h3><p>Our implemented score is a <strong>proxy ranking</strong>, not an estimate calibrated to equal
 $p_e(x)$. Let $w(x)=U(x)-L(x)$ be the MAPIE interval width using the OOF-residual
 error-scale model, and let $n(x)$ be negative Isolation Forest <code>score_samples</code>, so
@@ -10545,6 +10613,7 @@ two different signals, not independent proofs of error. The empirical CDFs are f
 so a row's score does not depend on the other rows submitted with it. Fixed-reference
 percentiles can saturate; they cannot recover tail severity lost by tree-based signals.
 An extreme input can still be predicted accurately, and a familiar input can be inaccurate.</p>
+<p><a id="report-a-3-what-does-is-unreliable-mean"></a></p>
 <h3 id="A.3-What-does-is_unreliable-mean?">A.3 What does <code>is_unreliable</code> mean?<a class="anchor-link" href="#A.3-What-does-is_unreliable-mean?">¶</a></h3><p>For calibration subset $C$ and requested review fraction $\rho=0.1$, define</p>
 <p>$$
 \begin{aligned}
@@ -10571,6 +10640,7 @@ would be $c_E p_e(x)$ versus $c_R$, suggesting review when
 $p_e(x)&gt;c_R/c_E$ (ties are arbitrary). This is a fixed-predictor cost analogy to
 the reject-option literature, <strong>not our implemented rule</strong>: no review costs or
 calibrated $p_e$ were estimated. We use a review-budget quantile instead.</p>
+<p><a id="report-a-4-what-is-a-risk-coverage-curve"></a></p>
 <h3 id="A.4-What-is-a-risk%E2%80%93coverage-curve?">A.4 What is a risk–coverage curve?<a class="anchor-link" href="#A.4-What-is-a-risk%E2%80%93coverage-curve?">¶</a></h3><p>Following the selective-prediction definitions, a selection rule $g(x)\in\{0,1\}$
 has population coverage and selective risk</p>
 <p>$$
@@ -10606,6 +10676,7 @@ rows retained; conformal interval coverage is the fraction of targets lying insi
 their intervals. They are not interchangeable. A fixed calibration threshold also
 need not yield exactly the curve's 90%-retained point: the current flag rejects 10.3%
 of evaluation rows, whereas the k = 10 curve point discards exactly 10%.</p>
+<p><a id="report-a-5-why-include-a-naive-detector"></a></p>
 <h3 id="A.5-Why-include-a-naive-detector?">A.5 Why include a naive detector?<a class="anchor-link" href="#A.5-Why-include-a-naive-detector?">¶</a></h3><p>The naive comparator asks: <strong>does the more elaborate score identify large errors
 better than simply treating distance from the training center as suspicious?</strong> Its
 score is the RMS distance</p>

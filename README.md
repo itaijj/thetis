@@ -2,7 +2,8 @@
 
 Predict numeric `y` from mixed numeric/categorical features, then flag potentially
 large prediction errors. Start with **`report.html`** or the executed **`report.ipynb`**
-for findings, plots, examples, and limitations. The main report prioritizes measured
+for findings, plots, examples, and limitations. Both versions include a clickable
+agenda linking to section and subsection titles. The main report prioritizes measured
 results and short signal rationales; [the theory primer](THEORY.md) is optional Appendix A.
 **Anomaly handling is only partially addressed:** safe inference is tested, but extreme
 x4-tail sensitivity saturates. See [NEXT_STEPS.md](NEXT_STEPS.md) / report section 5 for
@@ -17,11 +18,17 @@ Python 3.10 was used. From the repository root:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
+python -m pip check
+python scripts/check_environment.py
 ```
 
 On Windows, create a separate Windows environment with `py -3.10 -m venv .venv`
 and activate with `.\.venv\Scripts\Activate.ps1`. Do not reuse a WSL environment.
-`requirements.txt` lists direct dependencies; the lock pins the tested environment.
+`requirements.txt` lists direct dependencies, including the notebook/report tooling;
+the lock pins the tested environment. `tabulate` is explicit because `reject.reject`
+imports it without declaring it as an upstream dependency. The environment check
+exercises real library APIs, and a test checks Python/notebook imports against the
+direct dependency list.
 
 ## Predict on new data
 

@@ -1,6 +1,7 @@
 """Build, execute, and export report.ipynb using the active Python environment."""
 import os
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -11,6 +12,39 @@ from nbconvert import HTMLExporter
 # Resolve shared configuration when invoked directly from scripts/.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline_config import PROJECT_ROOT as ROOT, INACCURACY_ARTIFACT_DIR
+
+
+def add_agenda(notebook):
+    """Build linked navigation from actual headings, independent of renderer slugs."""
+    entries, used = [], set()
+    for cell in notebook.cells:
+        if cell.cell_type != 'markdown':
+            continue
+        lines, fence = [], None
+        for line in cell.source.splitlines():
+            stripped = line.lstrip()
+            if stripped.startswith(('```', '~~~')):
+                marker = stripped[:3]
+                if fence is None:
+                    fence = marker
+                elif fence == marker:
+                    fence = None
+            match = re.match(r'^(#{2,3})\s+(.+)$', line) if fence is None else None
+            if match:
+                level, title = len(match[1]), match[2].strip()
+                slug = 'report-' + re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+                anchor, suffix = slug, 2
+                while anchor in used:
+                    anchor = f'{slug}-{suffix}'
+                    suffix += 1
+                used.add(anchor)
+                lines.extend([f'<a id="{anchor}"></a>', ''])
+                entries.append(f'{"  " if level == 3 else ""}- [{title}](#{anchor})')
+            lines.append(line)
+        cell.source = '\n'.join(lines)
+    agenda = nbf.v4.new_markdown_cell(
+        '## Agenda\n\nClick a section title to jump to it.\n\n' + '\n'.join(entries))
+    notebook.cells.insert(1, agenda)
 
 
 def main():
@@ -285,7 +319,7 @@ k-neighbor and PUNCC challengers remain proposals. Installed APIs were inspected
 | MAPIE 1.6.0 | Keep conformal wrapper; compare a different error-scale model | The underlying model and signals matter more than changing the conformal library. No wrapper alone guarantees shifted coverage. |
 | cleanlab 2.9.0 | `regression.rank.get_label_quality_scores` | Useful for auditing training labels with out-of-sample predictions; requires actual labels, so it is not a direct detector for unlabeled test inputs. |
 | scikit-fallback 0.2.0.post1 | `ThresholdFallbackClassifier` | A classification-probability rejection wrapper, not a drop-in regression-error score. Could wrap a separately trained inaccurate/not-inaccurate classifier, but does not supply that classifier or cure extrapolation. |
-| reject 0.3.2 | `ClassificationRejector` | Classification-oriented, not a drop-in for this regression task. Its main module also failed to import here because `tabulate` is absent; no dependencies were changed. |
+| reject 0.3.2 | `ClassificationRejector` | Classification-oriented, not a drop-in for this regression task. Its main module initially failed because `tabulate` was missing; the dependency audit now declares/pins `tabulate` and verifies the API import. |
 
 **First challenger to evaluate:** preserve the existing point regressor, and compare a
 new two-signal detector combining the existing OOF-residual uncertainty signal with
@@ -461,6 +495,7 @@ The notebook performs analysis only; it does not retrain or overwrite model arti
     theory = theory.replace('## 0. Theory primer:', '## Appendix A. Optional theory primer:')
     theory = theory.replace('### 0.', '### A.')
     nb.cells.append(md(theory))
+    add_agenda(nb)
     nb.metadata['kernelspec'] = {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'}
     # Ensure the generic `python` kernelspec launches this exact virtual environment.
     os.environ['PATH'] = str(Path(sys.executable).parent) + os.pathsep + os.environ.get('PATH', '')

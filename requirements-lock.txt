@@ -104,6 +104,7 @@ setuptools==84.2.1
 six==1.17.0
 soupsieve==2.10
 stack-data==0.6.3
+tabulate==0.10.0
 termcolor==3.3.0
 terminado==0.18.1
 threadpoolctl==3.8.0

@@ -179,6 +179,36 @@ examples of rows it flags and why.
 
 </details>
 
+## Linked report agenda
+
+The user requested:
+
+```text
+update the report with agena with links to the pargraphs (1,2,3 ..) with titles in hyperlink
+```
+
+Pi added a generated agenda near the beginning of the notebook and HTML report.
+Section/subsection titles link to explicit anchors, including the optional appendix.
+It added navigation tests that check unique anchor targets survive HTML export,
+then regenerated the executed report. No model or inference changes were made.
+
+## Dependency audit
+
+The user requested:
+
+```text
+check whether requirments is updated with all packages used in repo
+```
+
+Pi inspected imports in project scripts, tests and notebooks. Seven directly imported
+packages were available transitively/in the lock but missing from `requirements.txt`:
+joblib, scipy, threadpoolctl, nbformat, nbclient, nbconvert and IPython. It declared
+them explicitly. It also confirmed `reject.reject` failed without tabulate, installed
+tabulate 0.10.0, added its direct requirement and lock pin, and strengthened the
+environment check to exercise the real reject API rather than its empty package root.
+It added an import-to-manifest regression test and refreshed the report's dependency
+note. No models were retrained and no detector or threshold changes were made.
+
 ## Time-boxed anomaly-handling handoff
 
 The user relayed the task writer's clarification:
