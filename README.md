@@ -1,9 +1,11 @@
 # Thetis: regression and prediction reliability
 
 Predict numeric `y` from mixed numeric/categorical features, then flag potentially
-large prediction errors. Start with **`report.html`** or the executed **`report.ipynb`**
-for findings, plots, examples, and limitations. Both versions include a clickable
-agenda linking to section and subsection titles. The main report prioritizes measured
+large prediction errors. **[Read the report online with working navigation](https://nbviewer.org/github/itaijj/thetis/blob/main/report.ipynb)**
+for findings, plots, examples, and limitations. GitHub's notebook preview can resolve
+fragment links against the repository rather than the notebook, so `report.ipynb`'s
+agenda explicitly opens the selected section in nbviewer (internet required).
+For local same-page navigation, download and open **`report.html`** in a browser. The main report prioritizes measured
 results and short signal rationales; [the theory primer](THEORY.md) is optional Appendix A.
 **Anomaly handling is only partially addressed:** safe inference is tested, but extreme
 x4-tail sensitivity saturates. See [NEXT_STEPS.md](NEXT_STEPS.md) / report section 5 for

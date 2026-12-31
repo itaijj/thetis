@@ -6,7 +6,7 @@ import unittest
 import nbformat
 from nbconvert import HTMLExporter
 
-from scripts.build_report import add_agenda
+from scripts.build_report import add_agenda, use_hosted_notebook_links, NOTEBOOK_REPORT_URL
 
 
 class NavigationParser(HTMLParser):
@@ -24,6 +24,21 @@ class NavigationParser(HTMLParser):
 
 
 class ReportNavigationTests(unittest.TestCase):
+    def test_notebook_links_use_hosted_report_not_repo_fragments(self):
+        notebook = nbformat.v4.new_notebook(cells=[
+            nbformat.v4.new_markdown_cell('# Report'),
+            nbformat.v4.new_markdown_cell('## 1. Data'),
+        ])
+        add_agenda(notebook)
+        local_html, _ = HTMLExporter().from_notebook_node(notebook)
+        self.assertIn('href="#report-1-data"', local_html)
+        use_hosted_notebook_links(notebook)
+        self.assertIn(f'[1. Data]({NOTEBOOK_REPORT_URL}#report-1-data)',
+                      notebook.cells[1].source)
+        self.assertNotRegex(notebook.cells[1].source, r'\]\(#report-')
+        self.assertIn('offline', notebook.cells[1].source)
+        self.assertIn('<a id="report-1-data"></a>', notebook.cells[2].source)
+
     def test_linked_titles_and_unique_html_destinations(self):
         notebook = nbformat.v4.new_notebook(cells=[
             nbformat.v4.new_markdown_cell('# Report'),

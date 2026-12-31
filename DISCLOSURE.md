@@ -179,6 +179,20 @@ examples of rows it flags and why.
 
 </details>
 
+## GitHub notebook navigation fix
+
+The user reported:
+
+```text
+hyper links in report not working well it sends to main repo
+```
+
+Pi checked the GitHub notebook preview and confirmed nbviewer preserves the report's
+explicit section anchors. The notebook agenda now uses fully qualified nbviewer
+section URLs rather than fragment-only links; the separately exported HTML retains
+local fragment navigation. README links directly to the online viewer and explains
+the distinction. Navigation tests cover both formats. No models or scores changed.
+
 ## Linked report agenda
 
 The user requested:

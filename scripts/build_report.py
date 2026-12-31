@@ -13,6 +13,8 @@ from nbconvert import HTMLExporter
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline_config import PROJECT_ROOT as ROOT, INACCURACY_ARTIFACT_DIR
 
+NOTEBOOK_REPORT_URL = 'https://nbviewer.org/github/itaijj/thetis/blob/main/report.ipynb'
+
 
 def add_agenda(notebook):
     """Build linked navigation from actual headings, independent of renderer slugs."""
@@ -45,6 +47,21 @@ def add_agenda(notebook):
     agenda = nbf.v4.new_markdown_cell(
         '## Agenda\n\nClick a section title to jump to it.\n\n' + '\n'.join(entries))
     notebook.cells.insert(1, agenda)
+
+
+def use_hosted_notebook_links(notebook):
+    """Avoid GitHub's notebook iframe resolving fragments against the repo page."""
+    agenda = notebook.cells[1]
+    if not agenda.source.startswith('## Agenda'):
+        raise ValueError('Expected the generated agenda in cell 1')
+    agenda.source = re.sub(
+        r'\]\(#(report-[^)]+)\)',
+        lambda match: f']({NOTEBOOK_REPORT_URL}#{match[1]})', agenda.source)
+    agenda.source = agenda.source.replace(
+        'Click a section title to jump to it.',
+        'Section titles open the hosted report (nbviewer) at the selected section, '
+        'so navigation works from GitHub’s notebook preview. '
+        'For offline same-page navigation, download and open `report.html`.')
 
 
 def main():
@@ -502,9 +519,11 @@ The notebook performs analysis only; it does not retrain or overwrite model arti
     os.environ['OMP_NUM_THREADS'] = '2'
     os.environ['OPENBLAS_NUM_THREADS'] = '2'
     NotebookClient(nb, timeout=180, kernel_name='python3', resources={'metadata': {'path': str(ROOT)}}).execute()
-    nbf.write(nb, ROOT / 'report.ipynb')
+    # HTML uses local fragments; GitHub's notebook preview needs explicit web URLs.
     html, _ = HTMLExporter().from_notebook_node(nb)
     (ROOT / 'report.html').write_text(html, encoding='utf-8')
+    use_hosted_notebook_links(nb)
+    nbf.write(nb, ROOT / 'report.ipynb')
     print('Saved executed report.ipynb and report.html')
 
 
