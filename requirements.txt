@@ -1,0 +1,12 @@
+# Python 3.10+; NumPy <2 is required by PUNCC and reject.
+jupyter>=1.1,<2
+ipykernel>=6.29,<8
+scikit-learn>=1.5,<2
+numpy>=1.26.4,<2
+pandas>=2.2,<3
+MAPIE>=1.0,<2
+scikit-fallback==0.2.0.post1
+puncc>=0.9,<1
+cleanlab>=2.7,<3
+# https://github.com/arthur-thuy/reject
+reject==0.3.2
