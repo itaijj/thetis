@@ -184,7 +184,7 @@ improvement interval includes zero and retained MAE is slightly worse. OOF alone
 scores 0.3815 AUPRC but fails the two-signal requirement by itself. Tree-based ensemble
 and quantile signals also saturate on the extreme x4 probes. These are exploratory
 results on previously inspected validation, not proof of shifted deployment gains.
-New fitted comparison models, scores and metrics live in the separate, Git-ignored
+Fitted comparison models, scores and metrics are included in the separate
 `artifacts/uncertainty_comparison/` directory; no alternative is promoted to production.
 
 ## AI assistance
@@ -207,8 +207,11 @@ account, original prompt logs, and test-exposure clarification.
   preprocessing, score references, and threshold. Also includes evaluation metrics,
   validation diagnostics, OOF residuals, risk–coverage CSV/plot, and `report.json`.
 
-Artifacts are saved locally but ignored by Git. Include the `artifacts/` directory
-when handing off this folder; otherwise run the reproduction commands first.
+The full `artifacts/` directory is tracked in Git, including the trained regressors,
+production detector, comparison models and evaluation outputs. A clone includes the
+saved models; no retraining is required to run prediction with the locked environment.
+The largest artifact is the Random Forest model (about 97 MiB), below GitHub's
+100 MiB per-file limit. The old `v1.zip` archive has been removed from the current tree.
 The previously unsaved non-winning models were refitted from their recorded settings
 and verified to reproduce the previous validation predictions; the saved winner was reused.
 Only load trusted joblib files. Keep matching library versions when reloading artifacts.

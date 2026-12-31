@@ -1,0 +1,41 @@
+{
+  "request_p_model_abs_errors": 0.9,
+  "mapie_confidence_level": 0.9,
+  "flag_rejection_rate": 0.1,
+  "signals": [
+    "MAPIE locally adaptive 90% prediction interval width, using OOF residual model",
+    "Isolation Forest novelty"
+  ],
+  "combination": "Equal-weight mean of fixed training-reference percentiles; not a calibrated probability",
+  "inaccurate_definition": "absolute_error > full-validation quantile 0.9",
+  "absolute_error_threshold": 2.135105719976252,
+  "flag_threshold": 0.828275,
+  "flag_threshold_choice": "Flag scores at or above quantile 0.9 on the calibration half of validation, targeting a 10% review rate (ties may differ).",
+  "detector_fit_rows": 8000,
+  "calibration_rows": 1000,
+  "evaluation_rows": 1000,
+  "evaluation_inaccurate_rate": 0.101,
+  "seed": 42,
+  "oof_folds": 5,
+  "regressor_sha256": "6d811bc4f8d381181ed5fdd9df37fa8170149a944a33c6d130284e50dcb624d8",
+  "evaluation_caveat": "Evaluation rows were not used to fit/calibrate the detector or set its flag threshold. However, validation previously selected the regressor and its full errors define the required quantile-0.9 outcome cutoff; this is not a fully independent final test.",
+  "test_inputs_used": false,
+  "metrics": [
+    {
+      "detector": "combined",
+      "auroc": 0.774298175090034,
+      "auprc": 0.3358697616325208,
+      "flag_rate": 0.103,
+      "flag_precision": 0.3786407766990291,
+      "flag_recall": 0.38613861386138615
+    },
+    {
+      "detector": "naive_distance_from_training_center",
+      "auroc": 0.7123646736197534,
+      "auprc": 0.24008397174345147,
+      "flag_rate": 0.122,
+      "flag_precision": 0.2786885245901639,
+      "flag_recall": 0.33663366336633666
+    }
+  ]
+}

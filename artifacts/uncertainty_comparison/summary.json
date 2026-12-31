@@ -1,0 +1,78 @@
+{
+  "baseline_name": "oof_error_conformal_width+isolation_forest",
+  "primary_metric": "evaluation AUPRC (higher is better)",
+  "best_exploratory_detector": "oof_error_conformal_width",
+  "best_two_signal_detector": "oof_error_conformal_width+quantile_width",
+  "best_with_novelty_detector": "oof_error_conformal_width+quantile_width+isolation_forest",
+  "seed": 42,
+  "ensemble_members": 8,
+  "fit_seconds": {
+    "ensemble": 5.612053001001186,
+    "quantiles_and_conformalization": 4.72674314699907
+  },
+  "error_cutoff": 2.135105719976252,
+  "calibration_rows": 1000,
+  "evaluation_rows": 1000,
+  "evaluation_inaccurate_rows": 101,
+  "paired_bootstrap_repetitions": 500,
+  "candidate_minus_current_95pct_bootstrap_intervals": {
+    "oof_error_conformal_width": {
+      "auprc": [
+        -0.019549653669116807,
+        0.11122235197789045
+      ],
+      "auroc": [
+        0.010092604747437669,
+        0.07784439962438618
+      ],
+      "mae_at_90pct_coverage": [
+        -0.04055205990212658,
+        0.024199044562112814
+      ]
+    },
+    "oof_error_conformal_width+quantile_width": {
+      "auprc": [
+        -0.027073139658520613,
+        0.11041338272679035
+      ],
+      "auroc": [
+        0.017050266305718525,
+        0.07195707020831713
+      ],
+      "mae_at_90pct_coverage": [
+        -0.03642791265471366,
+        0.03041105263810778
+      ]
+    },
+    "oof_error_conformal_width+quantile_width+isolation_forest": {
+      "auprc": [
+        -0.027565161756680535,
+        0.045361283992702686
+      ],
+      "auroc": [
+        0.005066142592045575,
+        0.03395033591070176
+      ],
+      "mae_at_90pct_coverage": [
+        -0.01577737381122204,
+        0.02264528837792894
+      ]
+    }
+  },
+  "validation_quantile_crossing_rate": 0.0,
+  "cqr_evaluation_coverage": 0.899,
+  "caveats": [
+    "Exploratory comparison on previously inspected validation; not a fresh final test.",
+    "Full-validation errors define the task outcome cutoff; regressor selection also reused validation.",
+    "Bootstrap intervals do not account for candidate selection, model fitting, or cutoff uncertainty.",
+    "Fixed configurations, one seed, no tuning; no test inputs read.",
+    "Tail probes have no known targets: no shifted error/coverage claims.",
+    "CQR intervals describe its own quantile predictor, not coverage for the frozen point regressor.",
+    "Raw OOF error scale and normalized conformal width may have identical rankings.",
+    "Equal weight per component; adding components changes novelty weight."
+  ],
+  "protected_file_sha256": {
+    "/mnt/c/Users/Itai/Documents/thetis/artifacts/inaccuracy/detector.joblib": "e86b718f03fa8a8d38cd380a74b030a22f1a9605abe56e3ab45710ddf94d4067",
+    "/mnt/c/Users/Itai/Documents/thetis/predictions.csv": "acc9ff7c4b3e58745566b2f74ecdc2ddec3ae05eb60337c7c3a9ebc07daa8528"
+  }
+}

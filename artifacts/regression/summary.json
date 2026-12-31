@@ -1,0 +1,45 @@
+{
+  "best_model": "gradient_boosted_trees",
+  "selection_metric": "val_rmse (lower is better)",
+  "tuning_metric": "mean train-only cross-validation RMSE",
+  "best_parameters": {
+    "gradient_boosted_trees": {
+      "model__min_samples_leaf": 10,
+      "model__max_leaf_nodes": 31,
+      "model__max_iter": 300,
+      "model__learning_rate": 0.06,
+      "model__l2_regularization": 10.0
+    },
+    "elastic_net": {
+      "model__l1_ratio": 0.2,
+      "model__alpha": 0.00032903445623126676
+    },
+    "random_forest": {
+      "model__min_samples_leaf": 1,
+      "model__max_features": 0.6,
+      "model__max_depth": 20
+    }
+  },
+  "target": "y",
+  "features": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9",
+    "cat_a",
+    "cat_b"
+  ],
+  "train_rows": 8000,
+  "validation_rows": 2000,
+  "folds": 3,
+  "candidates_per_model": 2,
+  "seed": 42,
+  "saved_model_fit": "all train.csv rows only; validation excluded",
+  "test_inputs_used": false
+}
